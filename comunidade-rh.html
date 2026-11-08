@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidade de RH e Recrutadores | Guaíba e Região</title>
+<meta name="description" content="Comunidade para RHs, recrutadores, agências de emprego e empresas que atuam com pessoas. Networking, troca de ideias e informações em um grupo de WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Comunidade de RH e Recrutadores">
+<meta property="og:title" content="Comunidade de RH e Recrutadores | Guaíba e Região">
+<meta property="og:description" content="Mais união, networking e troca de experiências entre quem faz o RH acontecer. Entre no grupo do WhatsApp.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --sky1:#0577c4;--sky2:#0fa5ee;--sky3:#8fdcfb;--sun:#ffd24a;
+  --ink:#0b2a44;--muted:#4b6a85;--card:#ffffff;--line:#d6e9f7;--bg:#eaf6fe;--edge:var(--line);--foot:var(--muted);
+  --wa:#1fb75a;--teal:#14b8a6;--violet:#7c5cf0;--coral:#ff6b57;--amber:#ffb300;
+  --serif:'Lora',Georgia,'Times New Roman',serif;--sans:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#eaf6ff;--muted:#9bbad2;--card:#0f2a42;--line:#1d4466;--bg:#071a2b;--edge:#fff;--foot:#fff}
+}
+:root[data-theme="dark"]{--ink:#eaf6ff;--muted:#9bbad2;--card:#0f2a42;--line:#1d4466;--bg:#071a2b;--edge:#fff;--foot:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+a{color:inherit}
+.hero{position:relative;color:#fff;text-align:center;padding:56px 20px 130px;overflow:hidden;
+  background:linear-gradient(180deg,#0a5aa8 0%,var(--sky2) 55%,#3fd0c4 100%)}
+.hero:before{content:"";position:absolute;left:50%;bottom:-230px;width:560px;height:560px;margin-left:-280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,200,70,.55) 0%,rgba(255,200,70,.22) 38%,rgba(255,200,70,0) 68%)}
+.hero>*{position:relative}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a6fb0;font-weight:600;font-size:14px;padding:8px 18px 8px 12px;border-radius:40px;box-shadow:0 6px 16px rgba(0,40,90,.25)}
+.chip svg{width:18px;height:18px}
+h1{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(34px,7.4vw,60px);line-height:1.08;margin:20px auto 12px;max-width:820px;text-wrap:balance;text-shadow:0 4px 16px rgba(0,40,90,.45)}
+.sub{font-family:var(--serif);font-style:italic;font-size:clamp(18px,3.4vw,24px);color:#fff3b8;text-shadow:0 2px 8px rgba(0,40,90,.4);max-width:640px;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px auto 0;max-width:720px}
+.tags span{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:600;font-size:14px;padding:7px 14px;border-radius:30px;backdrop-filter:blur(2px)}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:90px;z-index:1}
+main{max-width:1060px;margin:-60px auto 0;padding:0 18px 40px;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.card{background:var(--card);border:2px solid #fff;border-radius:26px;padding:36px;box-shadow:0 14px 34px rgba(0,60,120,.14)}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:34px;height:34px}
+.top h2{font-size:24px;line-height:1.2}
+.top small{color:var(--muted);font-size:15px}
+h3.t{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.15;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:70ch;margin-bottom:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:20px 24px;border-radius:16px;color:#fff;text-decoration:none;font-weight:600;font-size:19px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:focus-visible,.share:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn svg{width:26px;height:26px;flex:none}
+.wa .ico{background:var(--wa)}
+.wa .btn{background:var(--wa)}
+.wa .big{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(40px,8vw,68px);line-height:1.05;color:#12994b;margin-bottom:8px}
+.wa .big em{font-style:italic;font-size:.42em;font-family:var(--sans);font-weight:600;margin-left:6px;color:var(--muted)}
+.wa .lbl{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:62ch}
+.grid2{display:grid;gap:14px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;gap:14px}
+@media(min-width:800px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:2px solid var(--edge);border-radius:18px;padding:20px}
+.tile b{font-size:18px;line-height:1.25}
+.tile span{font-size:15px;color:var(--muted)}
+.bi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:8px;box-shadow:0 6px 14px rgba(0,60,120,.18)}
+.bi svg{width:26px;height:26px}
+.tile .bi{color:#fff}
+.k1{border-color:var(--sky2);background:rgba(15,165,238,.12)}.k1 .bi{background:linear-gradient(135deg,#0fa5ee,#0577c4)}
+.k2{border-color:var(--teal);background:rgba(20,184,166,.12)}.k2 .bi{background:linear-gradient(135deg,#14b8a6,#0e7490)}
+.k3{border-color:var(--violet);background:rgba(124,92,240,.12)}.k3 .bi{background:linear-gradient(135deg,#9a7bff,#6040d8)}
+.k4{border-color:var(--amber);background:rgba(255,179,0,.14)}.k4 .bi{background:linear-gradient(135deg,#ffd24a,#f08a00)}
+.k5{border-color:var(--coral);background:rgba(255,107,87,.12)}.k5 .bi{background:linear-gradient(135deg,#ff8a6b,#e8445a)}
+.k6{border-color:var(--wa);background:rgba(31,183,90,.12)}.k6 .bi{background:linear-gradient(135deg,#3fd47c,#12994b)}
+.steps{display:grid;gap:12px;counter-reset:s;margin-top:6px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps div{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps div:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#5a3b00;font-family:var(--serif);font-style:italic;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b{display:block;font-size:17px}.steps span{font-size:15px;color:var(--muted)}
+.rules{list-style:none;display:grid;gap:12px}
+@media(min-width:760px){.rules{grid-template-columns:1fr 1fr}}
+.rules li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px solid var(--edge);border-radius:16px;padding:16px 18px;font-size:16px}
+.rules li:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--wa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.rules b{display:block}.rules span{color:var(--muted);font-size:14.5px}
+.final{background:linear-gradient(135deg,#0a5aa8,#0fa5ee 60%,#3fd0c4);color:#fff;border-color:#fff;text-align:center}
+.final h3{font-family:var(--serif);font-style:italic;font-size:clamp(26px,5vw,36px);line-height:1.15;margin-bottom:10px;text-shadow:0 2px 10px rgba(0,40,90,.4)}
+.final p{font-size:17px;color:#e9f8ff;max-width:60ch;margin:0 auto 24px}
+.final .btn{background:var(--wa);max-width:520px;margin:0 auto;box-shadow:0 10px 24px rgba(0,40,90,.35)}
+.about h3{font-family:var(--serif);font-style:italic;font-size:24px;margin-bottom:6px}
+.about p{color:var(--muted);font-size:17px}
+.share{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:transparent;color:var(--ink);border:2px solid var(--edge);padding:11px 18px;border-radius:30px;font:600 14px var(--sans);cursor:pointer}
+.share:hover{border-color:var(--sky2)}
+footer{text-align:center;color:var(--foot);font-size:13px;padding:6px 20px 36px}
+@media(max-width:600px){
+  .hero{padding:40px 16px 120px}
+  .chip{font-size:13px}
+  .tags span{font-size:13px;padding:6px 12px}
+  main{padding:0 12px 32px;gap:16px;margin-top:-56px}
+  .card{padding:22px 18px;border-radius:22px}
+  .top{gap:12px;margin-bottom:16px}
+  .ico{width:52px;height:52px;border-radius:15px}
+  .ico svg{width:28px;height:28px}
+  .top h2{font-size:21px}
+  .top small{font-size:14px}
+  h3.t{font-size:23px}
+  .lead,.wa .lbl{font-size:15.5px}
+  .btn{padding:18px 16px;font-size:17px;min-height:56px}
+  .share{width:100%;justify-content:center;padding:15px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>RH de Guaíba e Região, mais unido</h1>
+  <p class="sub">Networking, troca de ideias e informações para quem faz o RH acontecer</p>
+  <div class="tags" aria-label="Quem pode participar">
+    <span>Recrutadores</span><span>Analistas de RH</span><span>Agências de emprego</span><span>Empresas</span><span>Qualquer área</span>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C150 10 300 70 450 40 C600 10 750 70 900 40 C1050 10 1130 34 1200 28 V90 H0Z" fill="var(--line)" opacity=".6"/>
+    <path d="M0 62 C160 40 320 84 480 60 C640 36 800 84 960 60 C1060 46 1130 58 1200 52 V90 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<main>
+
+  <!-- WHATSAPP -->
+  <section class="card wa" aria-labelledby="t-wa">
+    <div class="top">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5zm0 1.9a7.6 7.6 0 1 1-3.9 14.1l-.3-.2-2.4.7.7-2.3-.2-.3A7.6 7.6 0 0 1 12 4.4zm-2.6 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4z"/></svg></div>
+      <div><h2 id="t-wa">Grupo no WhatsApp</h2><small>O ponto de encontro do RH</small></div>
+    </div>
+    <div class="big">Quem faz RH, junto</div>
+    <p class="lbl">Um espaço para conversar com colegas da área, tirar dúvidas, trocar experiências e fazer contatos que ajudam na carreira e no trabalho do dia a dia.</p>
+    <a class="btn" data-link="whatsapp" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5zm0 1.9a7.6 7.6 0 1 1-3.9 14.1l-.3-.2-2.4.7.7-2.3-.2-.3A7.6 7.6 0 0 1 12 4.4zm-2.6 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.700c-.2-.5-.4-.4-.6-.4z"/></svg>
+      Entrar no grupo de RHs
+    </a>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="card" aria-labelledby="t-who">
+    <h3 class="t" id="t-who">Para quem é a comunidade</h3>
+    <p class="lead">Se o seu trabalho envolve pessoas, você é bem-vindo, seja qual for o segmento da empresa.</p>
+    <div class="grid2">
+      <div class="tile k1"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><b>Recrutadores e analistas de R&amp;S</b><span>Quem faz atração, triagem, entrevistas e seleção no dia a dia.</span></div>
+      <div class="tile k2"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12M9 21v-6h6v6"/></svg></span><b>Agências e consultorias</b><span>Agências de emprego, de recrutamento e consultorias de RH da região.</span></div>
+      <div class="tile k3"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><b>RH das empresas</b><span>DP, Business Partner, treinamento, benefícios e gestão de pessoas.</span></div>
+      <div class="tile k4"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Quem está começando</b><span>Estudantes e profissionais em início de carreira que querem aprender com quem já está na área.</span></div>
+    </div>
+  </section>
+
+  <!-- O QUE VOCE ENCONTRA -->
+  <section class="card" aria-labelledby="t-what">
+    <h3 class="t" id="t-what">O que a comunidade oferece</h3>
+    <p class="lead">Um grupo para conversar de verdade, com troca útil entre colegas.</p>
+    <div class="grid3">
+      <div class="tile k1"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19c.5-3 2.7-4.5 5.5-4.5s5 1.500 5.500 4.500M15 14.500c3 0 5 1.200 5.500 4"/></svg></span><b>Networking</b><span>Conheça colegas, agências e empresas da região e abra portas para parcerias.</span></div>
+      <div class="tile k3"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></svg></span><b>Troca de ideias</b><span>Dúvidas, boas práticas, ferramentas e casos do dia a dia, com quem vive a mesma rotina.</span></div>
+      <div class="tile k4"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></span><b>Informação</b><span>Novidades do mercado, legislação trabalhista, eSocial, tendências e conteúdos de RH.</span></div>
+      <div class="tile k6"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg></span><b>Parcerias</b><span>Indicação de candidatos e apoio entre profissionais e agências, de forma ética.</span></div>
+      <div class="tile k5"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg></span><b>Encontros e eventos</b><span>Ideia da comunidade: encontros, lives e conversas com convidados da área.</span></div>
+      <div class="tile k2"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.500-9-9.500C1.800 8 4 5 7 5c2 0 3.500 1.200 5 3 1.500-1.800 3-3 5-3 3 0 5.200 3 4 6.500-2 5-9 9.500-9 9.500z"/></svg></span><b>Cultura de união</b><span>Um RH regional mais forte, que se conhece e se apoia.</span></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="card final">
+    <h3>Venha construir o RH de Guaíba e região com a gente</h3>
+    <p>Quanto mais profissionais conectados, mais forte fica o RH da nossa cidade.</p>
+    <a class="btn" data-link="whatsapp" href="#" target="_blank" rel="noopener">Entrar no grupo de RHs</a>
+  </section>
+
+</main>
+
+<footer>Comunidade de RH e Recrutadores • Guaíba e Região</footer>
+
+<script>
+// ====== EDITE AQUI: cole o link do grupo de WhatsApp ======
+const LINKS = {
+  whatsapp: "https://chat.whatsapp.com/GxZsmbNIJrqEccC3jXq32o"   // ex.: https://chat.whatsapp.com/XXXXXXXX
+};
+// ==========================================================
+
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if(url && /^https?:\/\//.test(url)) a.href = url;
+  else a.addEventListener('click', e => e.preventDefault());
+});
+
+</script>
+</body>
+</html>
