@@ -350,8 +350,17 @@ main{gap:26px}
 .mdemo.paused .md-pause .i-r{display:block}
 .md-pause:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.md-pause{display:none}}
+@media(max-width:899px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card.mu .lead{color:#fff}}
+@media(max-width:899px){:root[data-theme="dark"] .card.mu .lead{color:#fff}}
 @media(prefers-reduced-motion:reduce){.md-sc .a{opacity:1!important;transform:none!important}.md-chips span{opacity:1!important}.md-caret{display:none}.md-prog{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .card{opacity:1;transform:none}}
+/* paleta 6: grafite e laranja (só o Mural) */
+.card.card.mu{--accent:#ffa04d;--ink:#fff;--muted:#fff;--edge:rgba(255,255,255,.24);--line:rgba(255,255,255,.14);color:#fff;background:linear-gradient(165deg,#343944,#171a21 70%)}
+.card.card.mu .big{background:#ffa04d;-webkit-background-clip:text;background-clip:text}
+.card.card.mu .big em,.card.card.mu .lead{color:#fff;-webkit-text-fill-color:#fff}
+.card.card.mu .btn,.card.card.mu .tag,.card.card.mu .md-tab .bi{background:linear-gradient(135deg,#c2540a,#b4400c)}
+.card.card.mu .mdemo{background:#0a0c10;--muted:#aab3c2}
+.card.card.mu .md-src span:nth-child(3){--c:#ffa04d!important}
 </style>
 </head>
 <body>
