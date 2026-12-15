@@ -277,7 +277,7 @@ main{gap:26px}
 .md-prog i{display:block;height:100%;width:0;background:var(--accent)}
 .md-prog i.run{animation:mdp var(--dur,6000ms) linear forwards}
 @keyframes mdp{to{width:100%}}
-.mdemo:hover .md-prog i.run{animation-play-state:paused}
+.mdemo.paused .md-prog i.run{animation-play-state:paused}
 .md-cap{font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;opacity:.85}
 @media(max-width:899px){
   .card.mu{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:12px;align-items:start;align-content:center;padding:16px 12px}
@@ -340,6 +340,16 @@ main{gap:26px}
 .mu .t-m{display:none}
 @media(max-width:899px){.mu .t-d{display:none}.mu .t-m{display:inline}}
 @media(max-width:899px){.card.mu{grid-template-rows:repeat(5,max-content) 1fr;align-content:stretch}.card.mu .top{margin-bottom:8px;padding-bottom:10px}.card.mu .lbl{margin:4px 0 8px}.card.mu .lead{margin:0 0 12px}.card.mu .note{margin-top:8px;align-self:start}}
+@media(max-width:899px){.card.mu .md-chips span:nth-child(3){display:none}}
+@media(max-width:899px){.card.mu .big{margin-top:10px}.card.mu .lbl{margin-top:16px}}
+.md-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.card.mu .md-foot .md-cap{margin:0}
+.md-pause{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.md-pause svg{width:14px;height:14px}
+.md-pause .i-r,.mdemo.paused .md-pause .i-p{display:none}
+.mdemo.paused .md-pause .i-r{display:block}
+.md-pause:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.md-pause{display:none}}
 @media(prefers-reduced-motion:reduce){.md-sc .a{opacity:1!important;transform:none!important}.md-chips span{opacity:1!important}.md-caret{display:none}.md-prog{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .card{opacity:1;transform:none}}
 </style>
@@ -478,7 +488,7 @@ main{gap:26px}
         </div>
       </div>
       <div class="md-prog" aria-hidden="true"><i></i></div>
-      <p class="md-cap">Exemplo ilustrativo de como funciona o mural</p>
+      <div class="md-foot"><button type="button" class="md-pause" aria-label="Pausar slides" aria-pressed="false"><svg class="i-p" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-r" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button><p class="md-cap">Exemplo ilustrativo</p></div>
     </div>
     <a class="btn" data-link="whatsapp2" href="#" target="_blank" rel="noopener"><span class="t-d">Entrar na fila para ter acesso</span><span class="t-m">Entrar na fila</span></a>
     <p class="note"><span class="t-d">O link do mural é enviado somente aos participantes do grupo.</span><span class="t-m">Link só para o grupo.</span></p>
@@ -548,7 +558,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqBoxes);
   const demo=document.getElementById('mdemo'); if(!demo) return;
   const tabs=[...demo.querySelectorAll('.md-tab')], scs=[...demo.querySelectorAll('.md-sc')];
   const bar=demo.querySelector('.md-prog i'), typed=demo.querySelector('.md-typed');
-  const TEXT='administrativo', DUR=6000; let cur=0, timer, typer, visible=false;
+  const TEXT='administrativo', DUR=6000; let cur=0, timer, typer, visible=false, paused=false, start=0, left=DUR;
+  const btn=demo.querySelector('.md-pause'), next=()=>show((cur+1)%3);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(i){
     clearTimeout(timer); clearInterval(typer); cur=i;
@@ -559,11 +570,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqBoxes);
     scs[i].classList.add('play');
     bar.classList.remove('run');void bar.offsetWidth;bar.style.setProperty('--dur',DUR+'ms');bar.classList.add('run');
     if(i===1){typed.textContent='';let n=0;setTimeout(()=>{typer=setInterval(()=>{typed.textContent=TEXT.slice(0,++n);if(n>=TEXT.length)clearInterval(typer)},95)},500)}
-    timer=setTimeout(()=>show((i+1)%3),DUR);
+    left=DUR;start=Date.now();
+    if(!paused)timer=setTimeout(next,left);
   }
   tabs.forEach((t,k)=>t.addEventListener('click',()=>show(k)));
-  demo.addEventListener('mouseleave',()=>{if(visible&&!still)show(cur)});
-  demo.addEventListener('mouseenter',()=>{clearTimeout(timer)});
+  btn.addEventListener('click',()=>{
+    paused=!paused;
+    demo.classList.toggle('paused',paused);
+    btn.setAttribute('aria-pressed',paused);
+    btn.setAttribute('aria-label',paused?'Continuar slides':'Pausar slides');
+    clearTimeout(timer);
+    if(paused)left=Math.max(0,left-(Date.now()-start));
+    else{start=Date.now();timer=setTimeout(next,left)}
+  });
   new IntersectionObserver(es=>es.forEach(e=>{
     visible=e.isIntersecting;
     if(visible)show(cur); else {clearTimeout(timer);clearInterval(typer)}
