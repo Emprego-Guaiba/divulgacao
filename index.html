@@ -275,7 +275,7 @@ main{gap:26px}
 .md-note{font-size:12.5px;font-weight:600;color:var(--accent);line-height:1.4}
 .md-prog{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
 .md-prog i{display:block;height:100%;width:0;background:var(--accent)}
-.md-prog i.run{animation:mdp var(--dur,6000ms) linear forwards}
+.md-prog i.run{animation:mdp var(--dur,8000ms) linear forwards}
 @keyframes mdp{to{width:100%}}
 .mdemo.paused .md-prog i.run{animation-play-state:paused}
 .md-cap{font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;opacity:.85}
@@ -361,15 +361,75 @@ main{gap:26px}
 .card.card.mu .btn,.card.card.mu .tag,.card.card.mu .md-tab .bi{background:linear-gradient(135deg,#c2540a,#b4400c)}
 .card.card.mu .mdemo{background:#0a0c10;--muted:#aab3c2}
 .card.card.mu .md-src span:nth-child(3){--c:#ffa04d!important}
+/* caixas internas das redes em grafite */
+.card .pair div.pair-box,.cols .card .pair div{background:#171a21!important;--ink:#fff;--muted:#fff;color:#fff}
+.card.card.mu .md-tab.c1 .bi{background:linear-gradient(135deg,#22c55e,#15803d)}
+.card.card.mu .md-tab.c2 .bi{background:linear-gradient(135deg,#38a3ff,#1d5fd8)}
+.card.card.mu .md-tab.c3 .bi{background:linear-gradient(135deg,#c26bff,#7c3aed)}
+/* Nossa história: linha do tempo */
+.hist .hist-body.hx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 40px}
+.hx p{max-width:none;margin:0}
+.hx h4{margin:0 0 12px;font-size:17px}
+.hx-line{list-style:none;margin:0;padding:0}
+.hx-line li{position:relative;padding:0 0 24px 30px}
+.hx-line li:before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.hx-line li:not(:last-child):after{content:"";position:absolute;left:6px;top:28px;bottom:2px;width:2px;background:var(--edge)}
+.hx-line strong{display:block;font-size:22px;line-height:1.2;color:var(--c);margin-bottom:6px}
+.hx-side{display:flex;flex-direction:column;gap:10px}
+.hx-side h4{margin-bottom:2px}
+.hx-item{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#171a21;color:#fff;border-left:4px solid var(--c)}
+.hx-item i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.hx-item i svg{width:22px;height:22px}
+.hx-item b,.hx-item span{display:block}
+.hx-item span{font-size:13.5px;line-height:1.5}
+.hx-onu{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:24px}
+.hx-onu p{margin-top:14px}
+@media(max-width:899px){.hist .hist-body.hx{grid-template-columns:minmax(0,1fr);gap:8px}.hx-line li{padding-bottom:18px}.hx-line strong{font-size:19px}.hx p{font-size:14px}.hx-onu{margin-top:14px;padding-top:18px}}
+/* Nossa história: fundo grafite */
+.card.hist{background:#2b2d31;color:#f4f5f7;--ink:#f4f5f7;--muted:#e2e4e8;--edge:rgba(255,255,255,.22)}
+/* Nossa história: lado a lado no celular */
+@media(max-width:899px){
+.card.hist{padding:18px 12px}
+.hist .hist-body.hx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+.hist .hx>*{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.hx-line li{padding:0 0 14px 18px}
+.hx-line li:before{width:10px;height:10px;top:4px}
+.hx-line li:not(:last-child):after{left:4px;top:20px}
+.hx-line strong{font-size:15px}
+.hist .hx p{font-size:12px;line-height:1.5}
+.hist .hx h4{font-size:13.5px}
+.hx-side{gap:8px}
+.hx-item{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border-radius:12px;border-left-width:3px}
+.hx-item i{width:30px;height:30px;border-radius:9px}
+.hx-item i svg{width:17px;height:17px}
+.hx-item b{font-size:12.5px;line-height:1.3}
+.hist .hx-item span{font-size:11.5px;line-height:1.45}
+.hist .hx .hx-onu{grid-column:1/-1}
+}
+/* Cabeçalho ocupa a tela inteira; o conteúdo aparece ao rolar */
+.hero{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:40px;padding-bottom:40px}
+main{margin-top:24px}
+/* Cabeçalho: título, frase e número */
+.hero h1{max-width:980px;margin:28px auto 18px;font-size:clamp(34px,7.4vw,82px);line-height:1.08;letter-spacing:-.035em;background:none;color:#fff}
+.hero h1 span{display:block;padding-bottom:.04em;text-wrap:balance}
+.hero h1 span+span{color:#fff}
+.hero .sub{max-width:30ch;margin:0 auto;font-size:clamp(19px,2.4vw,26px);line-height:1.4;color:#e6f6ff;text-wrap:balance}
+@media(min-width:700px){.hero .sub{max-width:none}}
+.hero .years{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .years:before,.hero .years:after{content:"";width:clamp(28px,9vw,120px);height:2px;background:linear-gradient(90deg,transparent,#ffc83d)}
+.hero .years:after{transform:scaleX(-1)}
+.hero .years b{font-size:clamp(84px,11vw,128px);line-height:.9;filter:drop-shadow(0 8px 24px rgba(255,179,0,.35))}
+.hero .years span{font-size:19px;font-weight:500;line-height:1.15;text-align:left;color:#fff}
+.hero .years strong{display:block;font-size:38px;font-weight:800;letter-spacing:-.02em}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <span class="chip"><svg viewBox="0 0 24 24" fill="#e8445a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.3 5c2 0 3.4 1.1 4.2 2.4h3C14.3 6.1 15.7 5 17.7 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>Projeto voluntário</span>
-  <h1>Divulgação Emprego Guaíba e Região</h1>
+  <h1><span>Divulgação Emprego</span> <span>Guaíba e Região</span></h1>
   <p class="sub">Há 5 anos aproximando pessoas de oportunidades</p>
-  <div class="years"><b>5</b><span>anos no ar</span></div>
+  <div class="years"><b>5</b><span><strong>anos</strong> no ar</span></div>
   <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 40 C150 10 300 70 450 40 C600 10 750 70 900 40 C1050 10 1130 34 1200 28 V90 H0Z" fill="var(--line)" opacity=".6"/>
     <path d="M0 62 C160 40 320 84 480 60 C640 36 800 84 960 60 C1060 46 1130 58 1200 52 V90 H0Z" fill="var(--bg)"/>
@@ -499,7 +559,7 @@ main{gap:26px}
       <div class="md-prog" aria-hidden="true"><i></i></div>
       <div class="md-foot"><button type="button" class="md-pause" aria-label="Pausar slides" aria-pressed="false"><svg class="i-p" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-r" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></button><p class="md-cap">Exemplo ilustrativo</p></div>
     </div>
-    <a class="btn" data-link="whatsapp2" href="#" target="_blank" rel="noopener"><span class="t-d">Entrar na fila para ter acesso</span><span class="t-m">Entrar na fila</span></a>
+    <a class="btn" data-link="whatsapp2" href="#" target="_blank" rel="noopener"><span class="t-d">Entrar na fila para ter acesso</span><span class="t-m">Entrar</span></a>
     <p class="note"><span class="t-d">O link do mural é enviado somente aos participantes do grupo.</span><span class="t-m">Link só para o grupo.</span></p>
   </section>
 
@@ -509,25 +569,26 @@ main{gap:26px}
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M9 8h6M9 12h6"/></svg></div>
         <div><h3 id="t-hist">Nossa história</h3><small>Como tudo começou e por que existimos</small></div>
       </summary>
-      <div class="hist-body">
-        <p>O Divulgação Emprego Guaíba e Região nasceu em <b>2022</b> como um projeto comunitário e social, que veio de um <b>projeto de TCC da faculdade</b>. Foi idealizado por <b>quatro pessoas</b>, que construíram juntas todo um ecossistema em volta dele.</p>
-        <p>O motivo era claro: naquela época circulavam muitas vagas de emprego falsas, e muita gente era enganada. Criamos um espaço para divulgar oportunidades reais, conferindo marca, logotipo, site e e-mail da empresa antes de publicar. O que não passa na verificação é arquivado.</p>
-        <div>
+      <div class="hist-body hx">
+        <ol class="hx-line">
+          <li style="--c:#38a3ff"><strong>2022</strong><p>O Divulgação Emprego Guaíba e Região nasceu como um projeto comunitário e social, que veio de um <b>projeto de TCC da faculdade</b>. Foi idealizado por <b>quatro pessoas</b>, que construíram juntas todo um ecossistema em volta dele.</p></li>
+          <li style="--c:#ffa04d"><strong>O motivo</strong><p>Naquela época circulavam muitas vagas de emprego falsas, e muita gente era enganada.</p></li>
+          <li style="--c:#22c55e"><strong>A resposta</strong><p>Criamos um espaço para divulgar oportunidades reais, conferindo marca, logotipo, site e e-mail da empresa antes de publicar. O que não passa na verificação é arquivado.</p></li>
+        </ol>
+        <div class="hx-side">
           <h4>O que construímos</h4>
-          <div class="built">
-            <div><b>Vagas verificadas</b><span>Cada publicação passa por análise antes de chegar ao grupo.</span></div>
-            <div><b>Guias</b><span>Dicas, tutoriais, vídeos e reels sobre currículo, entrevistas e sistemas ATS.</span></div>
-            <div><b>Arquivos</b><span>Modelos de currículo para ATS, cartas de apresentação e até horários de ônibus em PDF.</span></div>
-          </div>
+          <div class="hx-item" style="--c:#22c55e"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i><div><b>Vagas verificadas</b><span>Cada publicação passa por análise antes de chegar ao grupo.</span></div></div>
+          <div class="hx-item" style="--c:#38a3ff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></i><div><b>Guias</b><span>Dicas, tutoriais, vídeos e reels sobre currículo, entrevistas e sistemas ATS.</span></div></div>
+          <div class="hx-item" style="--c:#c26bff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg></i><div><b>Arquivos</b><span>Modelos de currículo para ATS, cartas de apresentação e até horários de ônibus em PDF.</span></div></div>
         </div>
-        <div>
+        <div class="hx-onu">
           <h4>Ligado à Agenda 2030 da ONU</h4>
           <div class="ods">
             <div class="o8"><b>8</b><span><strong>ODS 8</strong>Trabalho decente e crescimento econômico</span></div>
             <div class="o11"><b>11</b><span><strong>ODS 11</strong>Cidades e comunidades sustentáveis</span></div>
           </div>
+          <p>Por isso o projeto defende dois conceitos dos Objetivos de Desenvolvimento Sustentável: <b>empregabilidade</b> e <b>comunidade</b>. Tudo isso feito por voluntariado.</p>
         </div>
-        <p>Por isso o projeto defende dois conceitos dos Objetivos de Desenvolvimento Sustentável: <b>empregabilidade</b> e <b>comunidade</b>. Tudo isso feito por voluntariado.</p>
       </div>
     </details>
   </section>
@@ -567,7 +628,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqBoxes);
   const demo=document.getElementById('mdemo'); if(!demo) return;
   const tabs=[...demo.querySelectorAll('.md-tab')], scs=[...demo.querySelectorAll('.md-sc')];
   const bar=demo.querySelector('.md-prog i'), typed=demo.querySelector('.md-typed');
-  const TEXT='administrativo', DUR=6000; let cur=0, timer, typer, visible=false, paused=false, start=0, left=DUR;
+  const TEXT='administrativo', DUR=8000; let cur=0, timer, typer, visible=false, paused=false, start=0, left=DUR;
   const btn=demo.querySelector('.md-pause'), next=()=>show((cur+1)%3);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(i){
