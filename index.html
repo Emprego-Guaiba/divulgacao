@@ -421,6 +421,13 @@ main{margin-top:24px}
 .hero .years b{font-size:clamp(84px,11vw,128px);line-height:.9;filter:drop-shadow(0 8px 24px rgba(255,179,0,.35))}
 .hero .years span{font-size:19px;font-weight:500;line-height:1.15;text-align:left;color:#fff}
 .hero .years strong{display:block;font-size:38px;font-weight:800;letter-spacing:-.02em}
+/* Indicador de rolagem */
+html{scroll-behavior:smooth}
+.hero{padding-bottom:140px}
+.hero .rolar{position:absolute;z-index:2;left:50%;bottom:56px;transform:translateX(-50%);width:32px;height:52px;box-sizing:border-box;border:3px solid #fff;border-radius:20px}
+.rolar i{position:absolute;left:50%;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;animation:rolar 1.6s ease-in-out infinite}
+@keyframes rolar{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rolar i{animation:none}}
 </style>
 </head>
 <body>
@@ -434,9 +441,10 @@ main{margin-top:24px}
     <path d="M0 40 C150 10 300 70 450 40 C600 10 750 70 900 40 C1050 10 1130 34 1200 28 V90 H0Z" fill="var(--line)" opacity=".6"/>
     <path d="M0 62 C160 40 320 84 480 60 C640 36 800 84 960 60 C1060 46 1130 58 1200 52 V90 H0Z" fill="var(--bg)"/>
   </svg>
+  <a class="rolar" href="#conteudo" aria-label="Rolar para o conteúdo"><i></i></a>
 </header>
 
-<main>
+<main id="conteudo">
   <div class="cols">
     <!-- FACEBOOK - PÁGINA (só no celular) -->
     <section class="card fb fbpage" aria-labelledby="t-fbp">
