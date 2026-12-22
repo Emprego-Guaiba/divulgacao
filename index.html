@@ -175,7 +175,7 @@ main{gap:26px}
 }
 @keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 .counting{display:inline-block;animation:pop .6s cubic-bezier(.2,.8,.2,1) both;font-variant-numeric:tabular-nums}
-.cols .pair b .counting{color:var(--accent);filter:brightness(1.25)}
+.cols .pair b [data-to]{color:var(--accent);filter:brightness(1.25)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card.fb{background-color:#0c2a6e}}
 :root[data-theme="dark"] .card.fb{background-color:#0c2a6e}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cols .pair div,:root:not([data-theme="light"]) .mu .built div{background:rgba(0,0,0,.28);border-top-color:rgba(255,255,255,.22);border-right-color:rgba(255,255,255,.22);border-bottom-color:rgba(255,255,255,.22)}}
